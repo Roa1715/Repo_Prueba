@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nombre del sitio</title>
+
+  <!-- Tailwind (sin archivo CSS propio) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- FUENTE: cambia el nombre si el enunciado pide otra (ver GUIA.md) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ICONOS (Material Symbols) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0">
+
+  <!--
+    COLORES: todo está en formato rgb(...) para cambiarlos con Buscar y reemplazar (Ctrl+H):
+      184,92,56   = color principal (botones, acentos)
+      248,245,240 = fondo de la página
+      239,233,224 = fondo de la sección alterna
+      34,30,28    = texto oscuro y fondo del footer
+      92,83,76    = texto de párrafos
+      228,220,209 = bordes
+  -->
+</head>
+
+<body class="bg-[rgb(248,245,240)] font-['Plus_Jakarta_Sans'] text-[rgb(92,83,76)]">
+
+  <!-- 1. ENCABEZADO -->
+  <header class="bg-white border-b border-[rgb(228,220,209)]">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2 text-xl font-bold text-[rgb(34,30,28)]">
+        <span class="material-symbols-outlined text-[rgb(184,92,56)]">architecture</span>
+        Nombre del sitio
+      </a>
+      <nav aria-label="Principal" class="hidden md:flex gap-6 text-sm font-medium">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#contacto" class="hidden sm:inline-block rounded-lg bg-[rgb(184,92,56)] px-4 py-2 text-sm font-semibold text-white">Contáctanos</a>
+        <!-- Botón del menú móvil (lo controla script.js) -->
+        <button id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" class="md:hidden rounded-lg border border-[rgb(228,220,209)] p-2">
+          <span class="material-symbols-outlined" id="icono-menu">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil: oculto hasta que se pulsa el botón -->
+    <nav id="menu-movil" aria-label="Menú móvil" class="hidden md:hidden border-t border-[rgb(228,220,209)] px-4 py-3">
+      <ul class="flex flex-col gap-3 text-sm font-medium">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 2. HERO: título + texto + botón + imagen a la derecha -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid gap-10 md:grid-cols-2 items-center">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wide text-[rgb(184,92,56)]">Frase corta de la marca</p>
+        <h1 class="mt-3 text-4xl md:text-5xl font-bold text-[rgb(34,30,28)]">Título principal de la página</h1>
+        <p class="mt-4 text-lg">Una o dos líneas que explican qué ofrece el sitio y a quién le sirve.</p>
+        <a href="#servicios" class="mt-6 inline-block rounded-lg bg-[rgb(184,92,56)] px-6 py-3 font-semibold text-white">Conoce más</a>
+      </div>
+      <img src="https://picsum.photos/seed/hero/800/600" alt="Descripción de la imagen principal" class="w-full h-72 md:h-96 object-cover rounded-2xl">
+    </section>
+
+    <!-- 3. SERVICIOS: 3 tarjetas con icono -->
+    <section id="servicios" class="bg-[rgb(239,233,224)] py-12 md:py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-[rgb(34,30,28)]">Nuestros servicios</h2>
+        <p class="mt-2 text-center">Subtítulo corto de la sección.</p>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <article class="rounded-2xl border border-[rgb(228,220,209)] bg-white p-6 text-center">
+            <span class="material-symbols-outlined text-4xl text-[rgb(184,92,56)]">home</span>
+            <h3 class="mt-3 text-lg font-bold text-[rgb(34,30,28)]">Servicio uno</h3>
+            <p class="mt-2 text-sm">Descripción breve del primer servicio en dos líneas.</p>
+          </article>
+          <article class="rounded-2xl border border-[rgb(228,220,209)] bg-white p-6 text-center">
+            <span class="material-symbols-outlined text-4xl text-[rgb(184,92,56)]">build</span>
+            <h3 class="mt-3 text-lg font-bold text-[rgb(34,30,28)]">Servicio dos</h3>
+            <p class="mt-2 text-sm">Descripción breve del segundo servicio en dos líneas.</p>
+          </article>
+          <article class="rounded-2xl border border-[rgb(228,220,209)] bg-white p-6 text-center">
+            <span class="material-symbols-outlined text-4xl text-[rgb(184,92,56)]">star</span>
+            <h3 class="mt-3 text-lg font-bold text-[rgb(34,30,28)]">Servicio tres</h3>
+            <p class="mt-2 text-sm">Descripción breve del tercer servicio en dos líneas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NOSOTROS: imagen a la izquierda + texto -->
+    <section id="nosotros" class="max-w-6xl mx-auto px-4 py-12 md:py-16 grid gap-10 md:grid-cols-2 items-center">
+      <img src="https://picsum.photos/seed/nosotros/800/600" alt="Descripción de la segunda imagen" class="w-full h-64 md:h-80 object-cover rounded-2xl">
+      <div>
+        <h2 class="text-3xl font-bold text-[rgb(34,30,28)]">¿Quiénes somos?</h2>
+        <p class="mt-4">Párrafo que cuenta la historia o el propósito del negocio. Debe leerse fácil y ser corto.</p>
+        <ul class="mt-4 space-y-2">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[rgb(184,92,56)]">check_circle</span> Primer punto importante</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[rgb(184,92,56)]">check_circle</span> Segundo punto importante</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. FORMULARIO (BORRA TODA ESTA SECCIÓN SI EL ENUNCIADO DICE "SIN FORMULARIO") -->
+    <section id="contacto" class="bg-[rgb(239,233,224)] py-12 md:py-16">
+      <div class="max-w-xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-[rgb(34,30,28)]">Escríbenos</h2>
+        <!-- novalidate: la validación la hace script.js con mensajes propios -->
+        <form id="formulario" action="#" method="post" novalidate class="mt-8 space-y-4 rounded-2xl border border-[rgb(228,220,209)] bg-white p-6">
+          <div>
+            <label for="nombre" class="block text-sm font-semibold text-[rgb(34,30,28)]">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" class="mt-1 w-full rounded-lg border border-[rgb(228,220,209)] px-3 py-2">
+            <p id="error-nombre" class="hidden mt-1 text-sm text-red-600"></p>
+          </div>
+          <div>
+            <label for="correo" class="block text-sm font-semibold text-[rgb(34,30,28)]">Correo</label>
+            <input type="email" id="correo" name="correo" required placeholder="correo@ejemplo.com" class="mt-1 w-full rounded-lg border border-[rgb(228,220,209)] px-3 py-2">
+            <p id="error-correo" class="hidden mt-1 text-sm text-red-600"></p>
+          </div>
+          <div>
+            <label for="mensaje" class="block text-sm font-semibold text-[rgb(34,30,28)]">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos qué necesitas" class="mt-1 w-full rounded-lg border border-[rgb(228,220,209)] px-3 py-2"></textarea>
+            <p id="error-mensaje" class="hidden mt-1 text-sm text-red-600"></p>
+          </div>
+          <button type="submit" class="w-full rounded-lg bg-[rgb(184,92,56)] px-6 py-3 font-semibold text-white">Enviar</button>
+          <!-- Mensaje de éxito (aparece cuando todo está bien) -->
+          <p id="mensaje-exito" role="status" class="hidden rounded-lg bg-green-100 px-4 py-3 text-center text-sm font-semibold text-green-800">¡Gracias! Recibimos tu mensaje.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6. PIE DE PÁGINA -->
+  <footer class="bg-[rgb(34,30,28)] text-[rgb(235,228,218)]">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between text-sm">
+      <p class="font-bold text-white">Nombre del sitio</p>
+      <p>Calle 1 # 2-3 · +57 300 000 0000 · correo@ejemplo.com</p>
+      <p>© <span id="anio">2026</span> Nombre del sitio</p>
+    </div>
+  </footer>
+
+  <!-- Botón "volver arriba": aparece al bajar (lo controla script.js) -->
+  <a id="btn-arriba" href="#inicio" aria-label="Volver arriba" class="hidden fixed bottom-5 right-5 rounded-full bg-[rgb(184,92,56)] p-3 text-white shadow-lg">
+    <span class="material-symbols-outlined">arrow_upward</span>
+  </a>
+
+  <!-- JavaScript propio (archivo aparte) -->
+  <script src="script.js" defer></script>
+
+</body>
+</html>
